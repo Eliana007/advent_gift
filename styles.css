@@ -1,0 +1,185 @@
+:root {
+  --sky: #8fd9fb;
+  --text: #2c5a7a;
+  --text-soft: #4a7797;
+  --line: rgba(255, 255, 255, 0.8);
+  --panel: rgba(255, 255, 255, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--sky);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.scene {
+  position: relative;
+  z-index: 1;
+}
+
+.title-screen,
+.house-screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-screen {
+  justify-content: flex-start;
+  padding-top: 9vh;
+}
+
+h1.arch-title {
+  width: min(1200px, 92vw);
+  margin: 0;
+  line-height: 0;
+}
+
+.arch-title__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.arch-title__svg text {
+  fill: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 58px;
+  font-weight: 400;
+  letter-spacing: normal;
+  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.7));
+}
+
+.subtitle {
+  margin: -1.25rem 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+.roof {
+  position: relative;
+  width: min(560px, 60vw);
+  height: 180px;
+  margin-top: auto;
+}
+
+.roof__image {
+  width: 100%;
+  height: 100%;
+}
+
+.chimney {
+  position: absolute;
+  top: -34px;
+  right: 18%;
+  width: 46px;
+  height: 54px;
+  border: 2px solid var(--line);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--panel);
+}
+
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text-soft);
+  font: 500 0.9rem/1.2 Arial, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.house-screen {
+  justify-content: flex-start;
+  padding-bottom: 6vh;
+}
+
+.house {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 70vw);
+  height: 380px;
+}
+
+.house__image {
+  width: 100%;
+  height: 100%;
+}
+
+.snowman {
+  position: absolute;
+  right: -92px;
+  bottom: 10px;
+  width: 86px;
+  height: 120px;
+  border-radius: 45% 45% 40% 40%;
+}
+
+.windows {
+  position: absolute;
+  inset: 0;
+}
+
+.ground {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12vh;
+  border-top: 2px solid var(--line);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.snow {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fairy-lights {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fairy-lights--left,
+.fairy-lights--right {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+}
+
+.fairy-lights--left {
+  left: 22px;
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.fairy-lights--right {
+  right: 22px;
+  border-right: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.fairy-lights--roof {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 6px;
+  height: 20px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 0 0 50% 50%;
+}

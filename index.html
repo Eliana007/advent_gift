@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advent calendar for my best friend</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Temporary placeholders are used until the roof, house, snowman and day images are supplied. -->
+
+  <div class="snow" aria-hidden="true"></div>
+  <div class="fairy-lights fairy-lights--left" aria-hidden="true"></div>
+  <div class="fairy-lights fairy-lights--right" aria-hidden="true"></div>
+
+  <main class="scene">
+    <section class="title-screen" aria-labelledby="page-title">
+      <h1 id="page-title" class="arch-title" aria-label="Advent calendar for my best friend">
+        <svg class="arch-title__svg" viewBox="0 0 1200 150" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="title-arc" d="M 40 115 Q 600 60 1160 115" />
+          </defs>
+          <text text-anchor="middle">
+            <textPath href="#title-arc" startOffset="50%">Advent calendar for my best friend</textPath>
+          </text>
+        </svg>
+      </h1>
+      <p class="subtitle">with love, Eliana</p>
+
+      <div class="roof">
+        <div class="roof__image image-placeholder" role="img" aria-label="Roof image placeholder" data-placeholder="roof">Roof image</div>
+        <div class="chimney" aria-hidden="true"></div>
+        <div class="fairy-lights fairy-lights--roof" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="house-screen" aria-label="Advent calendar house">
+      <div class="house">
+        <div class="house__image image-placeholder" role="img" aria-label="House image placeholder" data-placeholder="house">House image</div>
+        <div class="snowman image-placeholder" role="img" aria-label="Snowman placeholder" data-placeholder="snowman">Snowman</div>
+        <div class="windows" id="windows" aria-label="Advent calendar windows"></div>
+      </div>
+      <div class="ground" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <div id="hint" class="hint" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="day-popup" class="popup" aria-labelledby="popup-title">
+    <button type="button" class="popup__close" aria-label="Close popup">&times;</button>
+    <h2 id="popup-title" class="popup__title">Day</h2>
+    <img id="popup-image" class="popup__image" alt="" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='400'%3E%3Crect%20width='600'%20height='400'%20fill='%23eaf6ff'/%3E%3Ctext%20x='300'%20y='210'%20font-family='sans-serif'%20font-size='30'%20text-anchor='middle'%20fill='%23556677'%3EDay%20image%20placeholder%3C/text%3E%3C/svg%3E">
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
