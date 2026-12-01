@@ -67,27 +67,18 @@ h1.arch-title {
 }
 
 .roof {
-  position: relative;
-  width: min(560px, 60vw);
-  height: 180px;
-  margin-top: auto;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: min(952px, 90vw);
+  transform: translateX(-50%);
 }
 
 .roof__image {
+  display: block;
   width: 100%;
-  height: 100%;
-}
-
-.chimney {
-  position: absolute;
-  top: -34px;
-  right: 18%;
-  width: 46px;
-  height: 54px;
-  border: 2px solid var(--line);
-  border-bottom: 0;
-  border-radius: 6px 6px 0 0;
-  background: var(--panel);
+  height: auto;
 }
 
 .image-placeholder {
@@ -109,22 +100,13 @@ h1.arch-title {
 .house {
   position: relative;
   z-index: 1;
-  width: min(620px, 70vw);
-  height: 380px;
+  width: min(952px, 90vw);
 }
 
 .house__image {
+  display: block;
   width: 100%;
-  height: 100%;
-}
-
-.snowman {
-  position: absolute;
-  right: -92px;
-  bottom: 10px;
-  width: 86px;
-  height: 120px;
-  border-radius: 45% 45% 40% 40%;
+  height: auto;
 }
 
 .windows {
