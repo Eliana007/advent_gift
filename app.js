@@ -21,6 +21,7 @@ for (let i = 0; i < FLAKE_COUNT; i += 1) {
 
 const houseImage = document.querySelector(".house__image");
 const windows = document.querySelector("#windows");
+const dayPopup = document.querySelector("#day-popup");
 
 const WINDOW_AREAS = [
   { day: 1, x1: 1210, y1: 324, x2: 1567, y2: 557 },
@@ -67,6 +68,10 @@ function renderWindows() {
     button.style.top = `${(area.y1 / imageHeight) * 100}%`;
     button.style.width = `${((area.x2 - area.x1) / imageWidth) * 100}%`;
     button.style.height = `${((area.y2 - area.y1) / imageHeight) * 100}%`;
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      dayPopup.showModal();
+    });
     windows.appendChild(button);
   }
 }
@@ -76,3 +81,7 @@ if (houseImage.complete) {
 } else {
   houseImage.addEventListener("load", renderWindows, { once: true });
 }
+
+document.addEventListener("click", () => {
+  if (dayPopup.open) dayPopup.close();
+});
